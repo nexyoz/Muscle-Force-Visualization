@@ -1,14 +1,12 @@
 using UnityEngine;
-using System.Collections.Generic; // 引入列表所需的命名空间
+using System.Collections.Generic; 
 
 public class MuscleController : MonoBehaviour
 {
-    [Header("1. 要控制的肌肉部件")]
-    [Tooltip("请将所有需要实现发光效果的肌肉部件（无论父对象还是子对象）的 Mesh Renderer 都拖到这里")]
+    [Header("1. 肌肉")]
     [SerializeField] private List<Renderer> muscleRenderers = new List<Renderer>();
 
-    [Header("2. 要同步控制的材质索引")]
-    [Tooltip("对于上面的每个部件，我们想同时控制哪些材质？请在此处填入它们的索引号。例如，填入 0 和 1。")]
+    [Header("2. 材质索引")]
     [SerializeField] private List<int> materialIndicesToControl = new List<int> { 0, 1 };
 
     [Header("3. 颜色设置")]
@@ -16,16 +14,14 @@ public class MuscleController : MonoBehaviour
     [SerializeField] private Color activeColor = new Color(1, 0.5f, 0, 1);
     [SerializeField] private Color inactiveColor = Color.black;
 
-    [Header("4. 实时肌肉力量 (仅供监视)")]
+    [Header("4. 实时肌肉力量")]
     [Range(0f, 1f)]
     [SerializeField] private float forceStrength = 0f;
 
-    // 为每一个要控制的部件都准备一个属性块
     private List<MaterialPropertyBlock> propertyBlocks = new List<MaterialPropertyBlock>();
 
     void Awake()
     {
-        // 根据渲染器的数量，创建对应数量的属性块
         for (int i = 0; i < muscleRenderers.Count; i++)
         {
             propertyBlocks.Add(new MaterialPropertyBlock());

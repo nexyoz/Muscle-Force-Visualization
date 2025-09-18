@@ -1,5 +1,5 @@
 using UnityEngine;
-using SFB; // 引入我们刚刚导入的插件的命名空间
+using SFB; 
 
 public class UIManager : MonoBehaviour
 {
@@ -12,12 +12,10 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void OpenFileBrowser()
     {
-        // 设置文件过滤器，只显示 .csv 和 .txt 文件
         var extensions = new[] {
             new ExtensionFilter("数据文件", "csv", "txt"),
         };
 
-        // 打开文件选择面板，允许多选为false
         string[] paths = StandaloneFileBrowser.OpenFilePanel("选择肌肉数据文件", "", extensions, false);
 
         // 检查用户是否真的选择了一个文件
@@ -33,8 +31,7 @@ public class UIManager : MonoBehaviour
                 if (success)
                 {
                     Debug.Log("数据加载成功，可以开始播放。");
-                    // 可选：加载成功后自动播放
-                    dataPlayer.Play();
+
                 }
                 else
                 {

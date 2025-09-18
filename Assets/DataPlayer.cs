@@ -1,9 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.IO;
-using System; // 用于 Try-Catch 异常处理
+using System; 
 
-// MuscleDataEntry class 保持不变
 public class MuscleDataEntry
 {
     public float timeStamp;
@@ -23,7 +22,6 @@ public class DataPlayer : MonoBehaviour
     private bool isPlaying = false;
     private bool dataLoaded = false;
 
-    // ... (Update, Play, Pause 等函数保持不变) ...
 
     /// <summary>
     /// 公共接口：尝试从指定的文件路径加载并解析CSV数据
@@ -45,7 +43,6 @@ public class DataPlayer : MonoBehaviour
         dataEntries.Clear();
         string[] lines = File.ReadAllLines(filePath);
 
-        // 使用 try-catch 来捕获解析错误 (例如用户上传了格式不正确的文件)
         try
         {
             // 从第二行开始读取（跳过标题行）
@@ -85,7 +82,7 @@ public class DataPlayer : MonoBehaviour
         }
     }
 
-    #region --- 已有代码 (无需修改) ---
+    #region 
     void Update()
     {
         if (!isPlaying || !dataLoaded || dataEntries.Count < 2) return;
